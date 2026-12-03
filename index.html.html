@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나는 어떤 성향의 사람일까?</title>
+<style>
+:root{--bg:#fbf8ff;--ink:#2f2a3d;--sub:#6f6882;--line:#e6dff3;--main:#8e7cc3;--mint:#bfe8d8;--peach:#ffd9c7;--sky:#cfe4ff;--rose:#ffd0e0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:linear-gradient(160deg,#fbf8ff,#eef6ff 60%,#fff3ee);color:var(--ink);min-height:100vh;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+.card{background:#fff;border-radius:28px;padding:28px 22px;box-shadow:0 8px 30px rgba(142,124,195,.14);animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:1.7rem;line-height:1.35;margin:.2em 0 .4em;word-break:keep-all}
+h2{font-size:1.2rem;margin:1.4em 0 .3em}
+p{margin:.3em 0;word-break:keep-all}
+.sub{color:var(--sub)}
+.badge{display:inline-block;background:var(--sky);border-radius:99px;padding:3px 14px;font-size:.85rem}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:18px;padding:14px 22px;background:var(--main);color:#fff;font-weight:700;min-height:48px}
+.btn.alt{background:#efeaf9;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid #5b4aa0;outline-offset:2px}
+.hero{display:flex;gap:8px;margin:18px 0}
+.hero span{flex:1;height:10px;border-radius:9px}
+.bar{height:10px;background:#efeaf9;border-radius:9px;overflow:hidden;margin:10px 0 22px}
+.bar i{display:block;height:100%;width:0;background:var(--main);border-radius:9px;transition:width .35s}
+.opt{display:block;width:100%;text-align:left;background:#faf8ff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0;min-height:52px;color:var(--ink);transition:.15s;word-break:keep-all}
+.opt:hover{border-color:var(--main);background:#f3eefc}
+.opt.on{border-color:var(--main);background:#e9e2fa;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.q{font-size:1.2rem;font-weight:700;margin:0 0 12px;word-break:keep-all}
+.meter{margin:10px 0}
+.meter div.t{display:flex;justify-content:space-between;font-size:.92rem}
+.meter .b{height:14px;background:#f1ecf8;border-radius:9px;overflow:hidden}
+.meter .b i{display:block;height:100%;border-radius:9px;width:0;transition:width .8s}
+.tag{background:#f6f2fd;border-radius:18px;padding:14px 16px;margin-top:10px}
+.note{font-size:.82rem;color:var(--sub);margin-top:22px}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55}
+body::before{width:320px;height:320px;background:#d9ccf7;top:-90px;left:-90px;animation:fl 9s ease-in-out infinite alternate}
+body::after{width:360px;height:360px;background:#ffd9c7;bottom:-120px;right:-100px;animation:fl 11s ease-in-out infinite alternate-reverse}
+@keyframes fl{to{transform:translate(40px,30px)}}
+.card{border:1px solid #fff;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#8fd6bd,#f6a9c3,#9cc4f5,#f7c09f)}
+.grad{background:linear-gradient(90deg,#8e7cc3,#e58fb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-size:3.2rem;line-height:1;display:inline-block;animation:bob 2.4s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px) rotate(4deg)}}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.axes div{border-radius:18px;padding:12px 14px;font-size:.9rem;line-height:1.5}
+.axes b{display:block;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips span{background:#f1ecfb;border-radius:99px;padding:3px 12px;font-size:.85rem;color:#5b4aa0}
+.rhero{text-align:center}
+.emo{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,#e9e2fa,#ffe3ee);display:grid;place-items:center;font-size:3rem;box-shadow:0 6px 18px rgba(142,124,195,.25)}
+.rhero .chips{justify-content:center}
+.radar{display:block;width:100%;max-width:300px;margin:6px auto}
+.story{background:linear-gradient(135deg,#f3eefc,#fff1f6);border-radius:20px;padding:16px 18px;margin-top:14px}
+.cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:3px;z-index:9;pointer-events:none;animation:cf var(--d,3s) linear forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+.opt:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<main>
+ <!-- 시작 화면 -->
+ <section id="start" class="card">
+  <span class="badge">약 3분 · 12문항</span>
+  <div class="big">🔮</div>
+  <h1 class="grad">나는 어떤 성향의 사람일까?</h1>
+  <div class="axes"><div style="background:#dff5ec"><b>🌞 사교성</b>사람들과 어울리는 정도</div><div style="background:#ffe3ee"><b>💗 감성성</b>감정·공감의 영향</div><div style="background:#e0edff"><b>🧭 계획성</b>체계적으로 준비하는 정도</div><div style="background:#ffeadd"><b>🦅 독립성</b>스스로 판단하는 정도</div></div>
+  <p>평소의 나를 떠올리며 가장 나다운 답을 골라 보세요. 정답은 없어요. 사교성, 감성성, 계획성, 독립성 네 가지 기준으로 나의 성향을 살펴봅니다.</p>
+  <div class="row"><button class="btn" id="startBtn">테스트 시작하기</button></div>
+  <p class="note">재미와 자기 이해를 위한 참고용 테스트이며, 전문적인 심리 진단이 아닙니다.</p>
+ </section>
+ <!-- 질문 화면 -->
+ <section id="quiz" class="card hide">
+  <div class="sub" id="count" aria-live="polite"></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="fill"></i></div>
+  <p class="q" id="qtext"></p>
+  <div id="opts"></div>
+  <div class="row"><button class="btn alt" id="prev">← 이전</button></div>
+ </section>
+ <!-- 결과 화면 -->
+ <section id="result" class="card hide"></section>
+</main>
+<script>
+// ===== 데이터 =====
+// 점수 순서: [사교, 감성, 계획, 독립]
+const AX=[{k:"S",n:"사교성",c:"#8fd6bd"},{k:"E",n:"감성성",c:"#f6a9c3"},{k:"P",n:"계획성",c:"#9cc4f5"},{k:"I",n:"독립성",c:"#f7c09f"}];
+const Q=[
+["친구들과 갑자기 여행을 가기로 했다. 나는 어떻게 행동할까?",[["바로 신나게 준비하고 떠난다.",[3,1,0,1]],["여행 계획을 먼저 세워본다.",[0,0,3,1]],["누구와 가는지, 분위기가 어떤지 생각한다.",[1,3,1,0]],["상황을 보고 결정한다.",[0,0,0,3]]]],
+["주말에 아무 약속이 없다면?",[["누구든 불러서 만난다.",[3,1,0,0]],["집에서 혼자 쉬며 충전한다.",[0,1,1,3]],["할 일을 정리하고 시간표를 짠다.",[0,0,3,1]],["그날 기분에 따라 움직인다.",[1,3,0,1]]]],
+["친구가 힘든 일을 털어놓는다. 나는?",[["일단 끝까지 듣고 같이 속상해한다.",[1,3,0,0]],["해결 방법을 차근차근 정리해 준다.",[0,0,3,1]],["기분 전환하자며 밖으로 데려간다.",[3,1,0,0]],["스스로 답을 찾을 수 있게 곁에서 지켜본다.",[0,1,0,3]]]],
+["중요한 선택 앞에서 나는?",[["여러 사람의 의견을 들어본다.",[3,1,0,0]],["장단점을 표로 비교해 본다.",[0,0,3,1]],["마음이 끌리는 쪽을 고른다.",[0,3,0,1]],["내 기준대로 혼자 결정한다.",[0,0,1,3]]]],
+["새로운 모임에 처음 갔다. 나는?",[["먼저 말을 걸고 분위기를 띄운다.",[3,1,0,1]],["누가 어떤 사람인지 조용히 살핀다.",[0,2,1,2]],["편안해 보이는 사람 곁에 앉는다.",[1,3,0,0]],["필요한 만큼만 대화하고 일찍 나온다.",[0,0,1,3]]]],
+["과제나 업무 마감이 일주일 남았다.",[["오늘부터 날짜별로 나눠서 시작한다.",[0,0,3,1]],["친구와 함께하며 서로 응원한다.",[3,1,1,0]],["영감이 올 때 몰아서 한다.",[0,2,0,2]],["일단 조금씩 해 보며 감을 잡는다.",[0,0,1,3]]]],
+["스트레스를 받을 때 나는?",[["사람들과 수다를 떨며 푼다.",[3,2,0,0]],["감정을 글이나 음악으로 흘려보낸다.",[0,3,0,1]],["해야 할 일을 정리하며 마음을 가라앉힌다.",[0,0,3,1]],["혼자 조용히 시간을 보낸다.",[0,1,0,3]]]],
+["영화를 본 뒤 나는 어떤 사람일까?",[["같이 본 사람과 한참 이야기한다.",[3,1,0,0]],["장면과 인물의 감정이 오래 남는다.",[0,3,0,1]],["줄거리와 연출을 분석해 본다.",[0,0,2,2]],["별점만 남기고 다음 영화를 고른다.",[0,0,1,3]]]],
+["약속 시간에 나는?",[["10분 일찍 도착해 있다.",[0,0,3,1]],["딱 맞춰 가거나 조금 늦는다.",[1,1,0,2]],["상대가 불편하지 않도록 미리 연락한다.",[1,3,1,0]],["가는 길에 생긴 일에 따라 달라진다.",[1,0,0,3]]]],
+["팀 프로젝트에서 내 역할은?",[["분위기를 만들고 사람들을 연결한다.",[3,2,0,0]],["일정과 역할을 정리하는 관리자.",[0,0,3,1]],["팀원들의 마음을 살피는 조율자.",[1,3,1,0]],["맡은 부분을 알아서 끝내는 해결사.",[0,0,1,3]]]],
+["친구와 의견이 크게 다를 때 나는?",[["대화로 풀며 서로 맞춰 간다.",[3,2,0,0]],["상대 기분이 상하지 않게 한 발 물러선다.",[0,3,0,1]],["근거를 들어 차분히 설명한다.",[0,0,3,1]],["다름을 인정하고 각자 하던 대로 한다.",[0,0,0,3]]]],
+["갖고 싶은 하루의 모습은?",[["사람들과 웃음이 가득한 하루",[3,1,0,0]],["마음이 따뜻하게 채워지는 하루",[0,3,0,0]],["계획대로 착착 끝나는 하루",[0,0,3,0]],["누구에게도 간섭받지 않는 자유로운 하루",[0,0,0,3]]]]
+];
+// 축별 설명 (결과 상세 문장의 재료)
+const T={
+S:{trait:"사람들 속에서 에너지를 얻고, 분위기를 밝게 만드는 힘이 있어요.",str:"먼저 다가가는 용기와 사람을 연결하는 능력",care:"혼자만의 시간이 부족해 지치지 않도록 쉬는 시간도 챙겨 주세요.",rel:"주변에 사람이 모이고, 모임에서 중심이 되곤 해요.",grow:"깊은 대화를 나누는 한두 명과의 관계에도 시간을 써 보세요."},
+E:{trait:"감정을 섬세하게 느끼고, 상대의 마음을 잘 헤아려요.",str:"공감 능력과 따뜻한 표현력",care:"타인의 감정에 너무 깊이 젖어들지 않도록 나의 마음도 먼저 돌봐 주세요.",rel:"친구들이 고민을 편하게 털어놓는 사람일 가능성이 커요.",grow:"감정을 기록하거나 표현하는 나만의 방법을 만들어 보세요."},
+P:{trait:"목표를 세우고 차근차근 실행하며 안정감을 중요하게 여겨요.",str:"꾸준함과 책임감, 정리하는 힘",care:"계획이 틀어져도 괜찮다고 스스로에게 말해 주는 여유가 필요해요.",rel:"약속과 역할을 잘 지켜 믿음직한 사람으로 기억돼요.",grow:"일정에 작은 여백과 즉흥의 즐거움을 넣어 보세요."},
+I:{trait:"스스로 생각하고 결정하며, 자기만의 속도와 기준이 분명해요.",str:"주관과 자율성, 혼자서도 해내는 힘",care:"도움을 받는 것도 능력이라는 점을 기억해 주세요.",rel:"적당한 거리를 지키며 서로를 존중하는 관계를 좋아해요.",grow:"내 생각을 주변에 먼저 나누는 연습을 해 보세요."}
+};
+// 결과 유형 10가지 (단독 4 + 복합 6)
+const R={
+S:["분위기 메이커형","어디서든 사람을 환하게 만드는 햇살 같은 사람"],
+E:["마음 온도계형","마음의 작은 변화까지 알아채는 따뜻한 공감러"],
+P:["든든한 설계자형","한 걸음씩 길을 만들어 가는 믿음직한 계획가"],
+I:["자유로운 탐험가형","나만의 나침반으로 걸어가는 독립적인 사람"],
+SE:["다정한 소통가형","웃음과 공감으로 사람 사이를 잇는 사람"],
+SP:["믿음직한 리더형","사람들을 이끌며 일도 챙기는 사람"],
+SI:["당당한 개척자형","사람들 속에서도 내 길을 잃지 않는 사람"],
+EP:["섬세한 케어러형","마음과 계획을 함께 챙기는 세심한 사람"],
+EI:["고요한 감성가형","혼자만의 시간에서 깊은 감정을 키우는 사람"],
+PI:["냉철한 전략가형","스스로 계획하고 스스로 해내는 사람"]
+};
+// 유형별 [이모지, 키워드, 한눈에 보는 나, 어울리는 분야, 잘 맞는 친구]
+const X={
+S:["🌞","#분위기메이커 #에너지충전기 #먼저말걸기","당신이 들어서면 공기가 달라지는 사람이에요. 사람들과 부딪히며 아이디어와 힘을 얻고, 어색한 자리도 자연스럽게 풀어내요. 다만 늘 켜져 있는 에너지에도 충전 시간이 필요하다는 점은 기억해 주세요.","기획·마케팅, 교육, 행사·서비스 분야","차분하게 중심을 잡아 주는 계획형 친구"],
+E:["🌷","#공감요정 #섬세함 #따뜻한마음","말하지 않아도 분위기와 표정에서 마음을 읽어내는 사람이에요. 그래서 곁에 있으면 편안하다는 말을 자주 들어요. 남의 감정을 돌보는 만큼 내 감정도 소중히 다뤄 주세요.","상담·돌봄, 콘텐츠·글쓰기, 디자인 분야","솔직하게 의견을 말해 주는 독립형 친구"],
+P:["🧭","#계획왕 #꾸준함 #믿음직","목표가 생기면 해야 할 일을 쪼개어 하나씩 해내는 사람이에요. 준비된 상태에서 안정을 느끼고, 약속은 반드시 지켜요. 예상 밖의 상황도 즐길 수 있다면 더 멀리 갈 수 있어요.","운영·관리, 연구, 금융·회계 분야","아이디어가 넘치는 사교형 친구"],
+I:["🦅","#마이웨이 #자율성 #주관뚜렷","남의 시선보다 내 기준이 중요한 사람이에요. 혼자 고민하고 결정하는 시간이 오히려 힘이 되죠. 가끔은 생각을 먼저 나누면 도움이 더 빨리 찾아와요.","개발·연구, 창작, 프리랜서·창업 분야","거리감을 존중해 주는 감성형 친구"],
+SE:["🤝","#다정함 #소통왕 #리액션부자","웃음과 공감으로 사람들 사이를 잇는 사람이에요. 모임에서는 분위기를, 일대일에서는 마음을 챙기죠. 모두에게 맞추다 지치지 않도록 거절하는 연습도 필요해요.","서비스·상담, 교육, 커뮤니티 운영 분야","계획이 탄탄한 안정형 친구"],
+SP:["🏆","#리더십 #추진력 #분위기와성과","사람들을 모으고 일의 순서까지 정리해 팀을 이끄는 사람이에요. 열정과 체계를 함께 가져서 신뢰를 얻어요. 속도가 다른 사람들을 기다려 주면 팀이 더 단단해져요.","프로젝트 매니저, 영업, 조직 운영 분야","마음을 잘 살피는 감성형 친구"],
+SI:["🚀","#개척자 #당당함 #자유로운사교","사람들 속에서도 내 길을 잃지 않는 사람이에요. 어울리는 일도 즐기지만 결정은 스스로 내려요. 함께 가는 사람의 속도도 한 번씩 돌아봐 주세요.","창업, 영업·협상, 여행·미디어 분야","차분히 뒤를 받쳐 주는 계획형 친구"],
+EP:["🌿","#세심함 #배려 #준비성","마음을 헤아리는 따뜻함과 꼼꼼한 준비성을 함께 갖춘 사람이에요. 상대가 필요할 일을 미리 챙겨 주는 센스가 있죠. 완벽하게 챙기려는 마음이 부담이 되지 않게 쉬어 가세요.","교육·돌봄, 의료·복지, 서비스 기획 분야","여유롭게 이끌어 주는 사교형 친구"],
+EI:["🌙","#고요한감성 #깊은생각 #나만의세계","혼자 있는 시간에 감정을 정리하고 깊이 생각하는 사람이에요. 겉으론 조용해도 마음속은 풍부하죠. 마음을 가까운 사람에게 조금씩 꺼내 보이면 관계가 더 깊어져요.","작가·예술, 연구, 상담·심리 분야","말없이 곁에 있어 주는 편안한 친구"],
+PI:["♟️","#전략가 #독립적 #효율","스스로 계획하고 스스로 해내는 사람이에요. 목표까지 가장 효율적인 길을 찾는 능력이 뛰어나요. 함께하는 과정에서 얻는 즐거움도 계획에 넣어 보세요.","분석·전략, 개발, 전문직·연구 분야","감정을 잘 표현해 주는 감성형 친구"]
+};
+const QEMO=["🧳","🏠","💬","🎯","👋","📅","🌧️","🎬","⏰","👥","🗣️","🌈"];
+const KEY="psyTestV1";
+let S={step:0,ans:Array(Q.length).fill(null)};
+const $=id=>document.getElementById(id);
+
+// ===== 저장/복원 (localStorage 예외 처리) =====
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));
+ if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length&&Number.isInteger(d.step)){S=d;return true}}catch(e){}return false}
+function clear(){try{localStorage.removeItem(KEY)}catch(e){}}
+function show(id){["start","quiz","result"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+
+// ===== 점수 계산: 선택된 답변을 매번 처음부터 합산 → 답변을 바꿔도 항상 정확 =====
+function calc(){
+ const t=[0,0,0,0];
+ S.ans.forEach((a,i)=>{if(a!==null)Q[i][1][a][1].forEach((v,j)=>t[j]+=v)});
+ const sum=t.reduce((a,b)=>a+b,0)||1;
+ return AX.map((x,j)=>({...x,score:t[j],pct:Math.round(t[j]/sum*100)}));
+}
+function pickType(sc){
+ const s=[...sc].sort((a,b)=>b.score-a.score||AX.findIndex(x=>x.k===a.k)-AX.findIndex(x=>x.k===b.k));
+ const gap=(s[0].score-s[1].score)/(s[0].score+s[1].score+s[2].score+s[3].score);
+ if(gap<=0.05){ // 상위 두 성향이 비슷하면 복합 유형
+  const key=[s[0].k,s[1].k].sort((a,b)=>"SEPI".indexOf(a)-"SEPI".indexOf(b)).join("");
+  return{key,axes:[s[0].k,s[1].k]};
+ }
+ return{key:s[0].k,axes:[s[0].k]};
+}
+
+// ===== 화면 그리기 =====
+function renderQ(){
+ const i=S.step,q=Q[i];
+ $("count").textContent=`${QEMO[i]} 질문 ${i+1} / ${Q.length}`;
+ $("fill").style.width=(i/Q.length*100)+"%";
+ $("qtext").textContent=q[0];
+ $("prev").disabled=i===0;
+ const box=$("opts");box.innerHTML="";
+ q[1].forEach((o,j)=>{
+  const b=document.createElement("button");
+  b.className="opt"+(S.ans[i]===j?" on":"");
+  b.textContent="ABCD"[j]+". "+o[0];
+  b.onclick=()=>choose(j);
+  box.appendChild(b);
+ });
+ show("quiz");
+}
+function choose(j){
+ S.ans[S.step]=j;
+ if(S.step<Q.length-1){S.step++;save();renderQ()}
+ else if(S.ans.every(a=>a!==null)){save();renderResult()}
+}
+function resultText(){
+ const sc=calc(),r=pickType(sc),[name,line]=R[r.key];
+ const join=f=>r.axes.map(k=>T[k][f]).join(" ");
+ return{sc,r,name,line,join};
+}
+function renderResult(){
+ const {sc,r,name,line,join}=resultText();
+ const bars=sc.map(x=>`<div class="meter"><div class="t"><span>${x.n}</span><b>${x.pct}%</b></div><div class="b"><i data-w="${x.pct}" style="background:${x.c}"></i></div></div>`).join("");
+ const sec=(t,f)=>`<h2>${t}</h2><div class="tag">${join(f)}</div>`;
+ $("result").innerHTML=`<div class="rhero"><div class="emo">${X[r.key][0]}</div><span class="badge">${r.axes.length>1?"복합 성향":"대표 성향"}</span>
+ <h1 class="grad">${name}</h1><p class="sub">${line}</p><div class="chips">${X[r.key][1].split(" ").map(t=>`<span>${t}</span>`).join("")}</div></div>
+ ${radar(sc)}${bars}<div class="story">${X[r.key][2]}</div>
+ ${sec("나의 성격과 행동 특징","trait")}${sec("내가 가진 강점","str")}${sec("주의하면 좋은 점","care")}${sec("주변 사람들과의 관계","rel")}${sec("나에게 어울리는 성장 방향","grow")}<h2>어울리는 분야</h2><div class="tag">💼 ${X[r.key][3]}</div><h2>잘 맞는 친구 유형</h2><div class="tag">💞 ${X[r.key][4]}</div>
+ <div class="row"><button class="btn" id="copy">결과 복사하기</button><button class="btn alt" id="retry">다시 테스트하기</button></div>
+ <p class="note" id="msg" aria-live="polite"></p>
+ <p class="note">이 테스트는 자기 이해를 돕는 재미와 참고용 콘텐츠이며, 전문적인 심리 진단이 아닙니다.</p>`;
+ $("fill").style.width="100%";
+ show("result");confetti();
+ requestAnimationFrame(()=>document.querySelectorAll(".b i").forEach(e=>e.style.width=e.dataset.w+"%"));
+ $("retry").onclick=reset;
+ $("copy").onclick=copyResult;
+}
+// 4축 레이더 차트(SVG)
+function radar(sc){
+ const c=100,pt=(i,r)=>{const a=-Math.PI/2+i*Math.PI/2;return[c+r*Math.cos(a),c+r*Math.sin(a)]};
+ const grid=[30,60,90].map(r=>`<polygon points="${[0,1,2,3].map(i=>pt(i,r).join(",")).join(" ")}" fill="none" stroke="#e6dff3"/>`).join("");
+ const data=sc.map((x,i)=>pt(i,18+Math.min(x.pct,50)/50*72).join(",")).join(" ");
+ const lab=sc.map((x,i)=>{const p=pt(i,106);return`<text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" font-size="11" fill="#6f6882">${x.n}</text>`}).join("");
+ return`<svg viewBox="-30 -10 260 220" class="radar" role="img" aria-label="성향 레이더 차트">${grid}<polygon points="${data}" fill="rgba(142,124,195,.3)" stroke="#8e7cc3" stroke-width="2"/>${lab}</svg>`;
+}
+// 결과 화면 색종이 효과
+function confetti(){
+ const cols=["#8fd6bd","#f6a9c3","#9cc4f5","#f7c09f","#c9b8f0"];
+ for(let i=0;i<36;i++){const e=document.createElement("i");e.className="cf";
+  e.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%5]};animation-delay:${Math.random()*.6}s;--d:${2+Math.random()*2}s`;
+  document.body.appendChild(e);setTimeout(()=>e.remove(),5000)}
+}
+async function copyResult(){
+ const {sc,r,name,line,join}=resultText();
+ const text=`[나는 어떤 성향의 사람일까?]\n나의 성향: ${name}\n${line}\n`+sc.map(x=>`${x.n} ${x.pct}%`).join(" / ")+`\n${X[r.key][2]}\n특징: ${join("trait")}\n강점: ${join("str")}\n주의할 점: ${join("care")}\n관계: ${join("rel")}\n성장 방향: ${join("grow")}`;
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+  try{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(e2){}
+ }
+ $("msg").textContent=ok?"결과가 복사되었어요!":"복사에 실패했어요. 브라우저 권한을 확인해 주세요.";
+}
+function reset(){S={step:0,ans:Array(Q.length).fill(null)};clear();show("start")}
+
+// ===== 이벤트 =====
+$("startBtn").onclick=()=>{S={step:0,ans:Array(Q.length).fill(null)};save();renderQ()};
+$("prev").onclick=()=>{if(S.step>0){S.step--;save();renderQ()}};
+// 새로고침 시 진행 상태 복원
+if(load()){
+ if(S.ans.every(a=>a!==null))renderResult();
+ else if(S.ans.some(a=>a!==null)){S.step=Math.min(S.step,Q.length-1);renderQ()}
+}
+</script>
+</body>
+</html>
